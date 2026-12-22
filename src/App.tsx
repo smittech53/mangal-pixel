@@ -49,7 +49,7 @@ export default function App() {
 
         <FeaturesSection />
 
-        <PricingSection onSelectPackage={(pkg) => openInquiry(pkg)} />
+        <PricingSection />
 
         <ProcessAndFaqSection onStartProject={() => openInquiry('Custom Wedding Invitation Website')} />
       </main>
