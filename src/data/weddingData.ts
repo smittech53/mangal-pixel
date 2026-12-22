@@ -331,6 +331,7 @@ export interface PricingTier {
   id: string;
   name: string;
   price: string;
+  paymentUrl: string;
   subtitle: string;
   popular?: boolean;
   turnaround: string;
@@ -342,6 +343,7 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'Digital Wedding Card / E-Kankotri',
     name: 'Digital Wedding Card & E-Kankotri',
     price: '₹2,000',
+    paymentUrl: 'https://rzp.io/rzp/mangalpixel-ecard',
     subtitle: 'Simple, elegant mobile wedding card & digital Kankotri ready to share on WhatsApp.',
     turnaround: 'Starting price · Delivered in 2–3 days',
     features: [
@@ -356,6 +358,7 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'Custom Wedding Invitation Website',
     name: 'Custom Wedding Invitation Website',
     price: '₹4,999',
+    paymentUrl: 'https://rzp.io/rzp/mangalpixel-invite',
     subtitle: 'Personalized wedding invitation website customized to your family theme and ceremonies.',
     popular: true,
     turnaround: 'Starting price · Draft in 3–5 days',
@@ -372,6 +375,7 @@ export const PRICING_TIERS: PricingTier[] = [
     id: 'Bespoke Family Wedding Website',
     name: 'Bespoke Family Wedding Website',
     price: '₹8,999',
+    paymentUrl: 'https://rzp.io/rzp/mangalpixel-bespoke',
     subtitle: 'Fully customized multi-event wedding invite website tailored to your exact preferences.',
     turnaround: 'Starting price · Custom based on requirements',
     features: [
