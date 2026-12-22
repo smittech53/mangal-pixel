@@ -1,0 +1,6 @@
+{
+  "name": "Mangal Pixel",
+  "description": "Where timeless Indian traditions meet modern digital experiences. Custom interactive Indian wedding websites, bespoke event artwork, PIN-protected guest guides, and smart RSVP tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
