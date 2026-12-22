@@ -3,11 +3,7 @@ import { Check, ArrowRight, Globe2 } from 'lucide-react';
 import { PRICING_TIERS } from '../data/weddingData';
 import { LotusPixelDivider } from './BrandMotifs';
 
-interface PricingSectionProps {
-  onSelectPackage: (packageName: string) => void;
-}
-
-export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPackage }) => {
+export const PricingSection: React.FC = () => {
   return (
     <section
       id="packages"
@@ -104,9 +100,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPackage 
                 </div>
 
                 {/* Action Button */}
-                <button
-                  type="button"
-                  onClick={() => onSelectPackage(tier.name)}
+                <a
+                  href={tier.paymentUrl}
                   className={`mt-8 w-full py-3.5 px-5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB] ${
                     isPopular
                       ? 'bg-[#D4AF37] hover:bg-[#C39E2C] text-[#24060B] shadow-[0_8px_24px_rgba(212,175,55,0.28)]'
@@ -115,7 +110,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPackage 
                 >
                   Select Package
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </a>
               </div>
             );
           })}
