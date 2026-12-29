@@ -1,5 +1,5 @@
 export type DemoThemeId = 'royal-maroon' | 'pastel-botanical' | 'minimalist-gold';
-export type GuestPassType = 'close-family' | 'office-colleague';
+export type ShowcaseCategory = 'websites' | 'videos' | 'ecards';
 
 export interface DressCodeSwatch {
   name: string;
@@ -12,12 +12,7 @@ export interface WeddingEvent {
   date: string;
   time: string;
   venue: string;
-  venueArea: string;
-  mapCoordinates: string;
-  valetNote: string;
   description: string;
-  weatherTip: string;
-  accessLevel: 'family-only' | 'all-guests';
   dressCodeTitle: string;
   dressCodeNote: string;
   swatches: DressCodeSwatch[];
@@ -41,53 +36,151 @@ export interface DemoThemeConfig {
   borderColor: string;
   primaryText: string;
   mutedText: string;
-  accentBg: string;
   accentText: string;
   buttonBg: string;
   buttonText: string;
-  accentHex: string;
   subtleBandBg: string;
-  weatherSummary: string;
-  airportNote: string;
+}
+
+export interface VideoSample {
+  id: string;
+  title: string;
+  category: string;
+  duration: string;
+  coupleNames: string;
+  dateLine: string;
+  venueLine: string;
+  musicMood: string;
+  image: string;
+  imagePosition?: string;
+  accentTone: string;
+  scenes: {
+    kicker: string;
+    headline: string;
+    subline: string;
+  }[];
+}
+
+export type ECardTemplateCategory =
+  | 'all'
+  | 'royal-kankotri'
+  | 'save-the-date'
+  | 'south-indian'
+  | 'anand-karaj'
+  | 'haldi-reception';
+
+export interface ECardTemplate {
+  code: string;
+  id: string;
+  title: string;
+  category: Exclude<ECardTemplateCategory, 'all'>;
+  categoryLabel: string;
+  tradition: string;
+  price: string;
+  blessingLine: string;
+  coupleNames: string;
+  parentsLine: string;
+  dateLine: string;
+  venueLine: string;
+  image: string;
+  textTone: 'gold-on-dark' | 'maroon-on-light' | 'photo-scrim';
+  contentInsetClass: string;
+}
+
+export interface ECardSample {
+  id: string;
+  title: string;
+  styleLabel: string;
+  aspectNote: string;
+  blessingLine: string;
+  coupleNames: string;
+  parentsLine: string;
+  dateLine: string;
+  venueLine: string;
+  image: string;
+  themeVariant: 'velvet-ivory' | 'emerald-gold' | 'marigold-sandstone';
 }
 
 export const GENERATED_IMAGES = {
+  celebrationHero: '/src/assets/images/royal_wedding_celebration_hero_1798550174196.jpg',
   udaipurPalace: '/src/assets/images/udaipur_royal_palace_1797741333789.jpg',
   goaBotanical: '/src/assets/images/goa_botanical_wedding_1797741333152.jpg',
   modernGold: '/src/assets/images/modern_gold_minimal_1797741334913.jpg',
   haldiMarigold: '/src/assets/images/haldi_marigold_carnival_1797741337343.jpg',
+  royalKankotri: '/src/assets/images/royal_kankotri_card_1798549754947.jpg',
+  weddingVideoCouple: '/src/assets/images/wedding_video_couple_1798549755905.jpg',
+  emeraldEcard: '/src/assets/images/emerald_ecard_floral_1798549756295.jpg',
+  southIndianKalyanam: '/src/assets/images/south_indian_kalyanam_card_1798550785105.jpg',
+  punjabiAnandKaraj: '/src/assets/images/punjabi_anand_karaj_card_1798550784854.jpg',
+  peacockKankotri: '/src/assets/images/peacock_royal_kankotri_1798550785684.jpg',
+  pastelSaveTheDate: '/src/assets/images/pastel_floral_savethedate_1798550786799.jpg',
 };
+
+export const CORE_OFFERINGS = [
+  {
+    id: 'websites' as ShowcaseCategory,
+    number: '01',
+    title: 'Wedding Invitation Websites',
+    tagline: 'One sleek WhatsApp link for every ceremony',
+    description:
+      'Interactive mobile-first wedding websites featuring custom ceremony cards, live countdowns, one-tap Google Maps directions, and dress code palettes.',
+    image: GENERATED_IMAGES.udaipurPalace,
+    imagePosition: 'object-[center_18%]',
+    ctaLabel: 'Preview Live Websites',
+    startingPrice: 'From ₹3,499',
+  },
+  {
+    id: 'videos' as ShowcaseCategory,
+    number: '02',
+    title: 'Wedding Invitation Videos',
+    tagline: '9:16 vertical reels made for WhatsApp & Instagram',
+    description:
+      'Cinematic Save-the-Date videos, royal palace motion invites, and custom family ceremony reels paired with soulful Indian wedding music and gilded typography.',
+    image: GENERATED_IMAGES.weddingVideoCouple,
+    imagePosition: 'object-[center_20%]',
+    ctaLabel: 'Watch Video Samples',
+    startingPrice: 'Custom & Suite Options',
+  },
+  {
+    id: 'ecards' as ShowcaseCategory,
+    number: '03',
+    title: 'Designer E-Cards & E-Kankotri',
+    tagline: 'Timeless digital wedding cards & Shubh Vivah invites',
+    description:
+      'Heirloom-inspired digital wedding cards, Gujarati & Hindi E-Kankotri, and crisp Save-the-Date cards designed with gold-foil motifs and tappable venue links.',
+    image: GENERATED_IMAGES.royalKankotri,
+    imagePosition: 'object-center',
+    ctaLabel: 'Explore E-Card Templates',
+    startingPrice: 'From ₹1,500',
+  },
+];
 
 export const DEMO_THEMES: Record<DemoThemeId, DemoThemeConfig> = {
   'royal-maroon': {
     id: 'royal-maroon',
-    label: 'Royal Maroon (Udaipur)',
+    label: 'Udaipur Royal',
     cityTag: 'Udaipur Heritage',
     coupleNames: 'Aarav & Ananya',
     monogram: 'A · A',
     dateHeadline: '12 – 14 February 2027',
-    locationHeadline: 'Jagmandir & City Palace, Udaipur',
+    locationHeadline: 'City Palace Courtyard, Udaipur',
     heroImage: GENERATED_IMAGES.udaipurPalace,
     heroImagePosition: 'object-[center_18%]',
     welcomeNote:
-      'With the blessings of our families, we invite you to celebrate three days of music, rituals, and lakeside hospitality in Udaipur.',
-    pageBg: 'bg-[#FDF8F0]',
+      'With the blessings of our elders, we warmly invite you to celebrate three joyful days of rituals, music, and hospitality.',
+    pageBg: 'bg-[#FAF5EC]',
     surfaceBg: 'bg-white',
     borderColor: 'border-[#D4AF37]/30',
-    primaryText: 'text-[#2C1E1A]',
-    mutedText: 'text-[#62504A]',
-    accentBg: 'bg-[#4A0E17]',
+    primaryText: 'text-[#261714]',
+    mutedText: 'text-[#5F4D47]',
     accentText: 'text-[#4A0E17]',
-    buttonBg: 'bg-[#4A0E17] hover:bg-[#3A0A11]',
-    buttonText: 'text-[#F3E5AB]',
-    accentHex: '#4A0E17',
-    subtleBandBg: 'bg-[#F6EDE0]',
-    weatherSummary: '24°C sunny afternoons · 12°C crisp lakeside evenings (pack a light shawl)',
-    airportNote: 'Maharana Pratap Airport (UDR) — 35 mins via complimentary wedding shuttle.',
+    buttonBg: 'bg-[#4A0E17] hover:bg-[#380910]',
+    buttonText: 'text-[#F7E8BA]',
+    subtleBandBg: 'bg-[#F2E9DA]',
   },
   'pastel-botanical': {
     id: 'pastel-botanical',
-    label: 'Pastel Botanical (Goa)',
+    label: 'Goa Botanical',
     cityTag: 'South Goa Coast',
     coupleNames: 'Kabir & Meera',
     monogram: 'K · M',
@@ -96,46 +189,38 @@ export const DEMO_THEMES: Record<DemoThemeId, DemoThemeConfig> = {
     heroImage: GENERATED_IMAGES.goaBotanical,
     heroImagePosition: 'object-center',
     welcomeNote:
-      'Sun-drenched verandas, sea breeze, and warm coastal hospitality. Join us in South Goa for an intimate three-day celebration.',
+      'Sunlit verandas, coastal breeze, and heartfelt celebrations. Join our families in South Goa for an intimate wedding weekend.',
     pageBg: 'bg-[#FAF8F4]',
     surfaceBg: 'bg-white',
-    borderColor: 'border-[#5B7065]/25',
-    primaryText: 'text-[#24332C]',
-    mutedText: 'text-[#55665D]',
-    accentBg: 'bg-[#355245]',
-    accentText: 'text-[#355245]',
-    buttonBg: 'bg-[#355245] hover:bg-[#284036]',
-    buttonText: 'text-[#FAF8F4]',
-    accentHex: '#355245',
-    subtleBandBg: 'bg-[#EEF3EF]',
-    weatherSummary: '29°C warm coastal breeze · 22°C balmy evenings (breathable linen & silk)',
-    airportNote: 'Dabolim Airport (GOI) — 40 mins scenic coastal transfer provided by concierge.',
+    borderColor: 'border-[#0F352A]/20',
+    primaryText: 'text-[#1E2E27]',
+    mutedText: 'text-[#50635A]',
+    accentText: 'text-[#0F352A]',
+    buttonBg: 'bg-[#0F352A] hover:bg-[#0A261E]',
+    buttonText: 'text-[#F7E8BA]',
+    subtleBandBg: 'bg-[#EDF3EF]',
   },
   'minimalist-gold': {
     id: 'minimalist-gold',
-    label: 'Minimalist Gold (Modern)',
-    cityTag: 'New Delhi Editorial',
+    label: 'Jaipur Gold',
+    cityTag: 'Royal Minimalist',
     coupleNames: 'Rohan & Diya',
     monogram: 'R · D',
     dateHeadline: '05 – 07 December 2026',
-    locationHeadline: 'The Travertine Pavilion, Chhatarpur',
+    locationHeadline: 'The Travertine Pavilion, Jaipur',
     heroImage: GENERATED_IMAGES.modernGold,
     heroImagePosition: 'object-right',
     welcomeNote:
-      'Architectural minimalism, candlelight, and timeless ceremonies. Everything you need for our wedding weekend sits right here.',
+      'Warm candlelight, sandstone arches, and timeless vows. All event schedules, venue pins, and attire notes are right here.',
     pageBg: 'bg-[#FBF9F5]',
     surfaceBg: 'bg-white',
     borderColor: 'border-[#B58E24]/30',
-    primaryText: 'text-[#1F1C18]',
-    mutedText: 'text-[#61594F]',
-    accentBg: 'bg-[#1F1C18]',
-    accentText: 'text-[#9A7519]',
-    buttonBg: 'bg-[#1F1C18] hover:bg-[#332E27]',
-    buttonText: 'text-[#F3E5AB]',
-    accentHex: '#9A7519',
-    subtleBandBg: 'bg-[#F3EEE4]',
-    weatherSummary: '21°C clear winter skies · 11°C evening lawn reception (heaters on site)',
-    airportNote: 'Indira Gandhi International Airport (DEL) — 25 mins via NH48 with valet drop-off.',
+    primaryText: 'text-[#1F1B17]',
+    mutedText: 'text-[#5F574D]',
+    accentText: 'text-[#8A6914]',
+    buttonBg: 'bg-[#261714] hover:bg-[#3A2420]',
+    buttonText: 'text-[#F7E8BA]',
+    subtleBandBg: 'bg-[#F2ECE1]',
   },
 };
 
@@ -144,18 +229,12 @@ export const DEMO_EVENTS: WeddingEvent[] = [
     id: 'haldi',
     title: 'Haldi Carnival',
     date: 'Friday, 12 Feb',
-    time: '10:30 AM – 1:30 PM',
+    time: '10:30 AM Onwards',
     venue: 'Surya Courtyard Lawn',
-    venueArea: 'East Sandstone Pavilion · Gate 2',
-    mapCoordinates: '24.5764° N, 73.6835° E',
-    valetNote: 'Complimentary valet at East Courtyard Porch',
     description:
-      'Sunlit marigold showers, organic turmeric blessings, folk dhol beats, and chilled kesar thandai.',
-    weatherTip: 'Bright morning sun — sunglasses and comfortable flats recommended.',
-    accessLevel: 'family-only',
-    dressCodeTitle: 'Sunlit Marigold & Ivory',
-    dressCodeNote:
-      'Breezy cotton kurtas, block-print lehengas, or linen drapes in shades of mustard, saffron, and ivory.',
+      'Sunlit marigold showers, turmeric blessings, folk dhol beats, and chilled kesar thandai.',
+    dressCodeTitle: 'Marigold & Ivory',
+    dressCodeNote: 'Breezy cotton kurtas, block-print lehengas, or linen drapes in yellow and ivory.',
     swatches: [
       { name: 'Marigold', hex: '#E6A117' },
       { name: 'Turmeric', hex: '#D48A14' },
@@ -167,23 +246,17 @@ export const DEMO_EVENTS: WeddingEvent[] = [
   },
   {
     id: 'mehndi',
-    title: 'Mehndi Night',
+    title: 'Mehndi & Sangeet',
     date: 'Friday, 12 Feb',
-    time: '6:00 PM – 10:30 PM',
+    time: '6:30 PM Onwards',
     venue: 'Bougainvillea Terrace',
-    venueArea: 'Garden Veranda · South Wing',
-    mapCoordinates: '24.5758° N, 73.6829° E',
-    valetNote: 'Buggy pickup available from main hotel lobby every 5 mins',
     description:
-      'Intricate bridal henna artists, acoustic sufi twilight sets, artisan chaat counters, and custom lac bangle bar.',
-    weatherTip: 'Pleasant twilight breeze — carry a light embroidered stole.',
-    accessLevel: 'family-only',
-    dressCodeTitle: 'Botanical Emerald & Blush',
-    dressCodeNote:
-      'Festive Indo-western silhouettes, printed Nehru jackets, or shararas in sage, emerald, and dusty rose.',
+      'Bridal henna, family dance performances, live sufi melodies, and festive chaat counters.',
+    dressCodeTitle: 'Emerald & Blush',
+    dressCodeNote: 'Festive Indo-western silhouettes, embroidered jackets, or shararas in jewel tones.',
     swatches: [
-      { name: 'Emerald', hex: '#265947' },
-      { name: 'Sage Leaf', hex: '#7D9B84' },
+      { name: 'Emerald', hex: '#0F352A' },
+      { name: 'Sage', hex: '#7D9B84' },
       { name: 'Dusty Rose', hex: '#C98A8B' },
       { name: 'Champagne', hex: '#E8D3A2' },
     ],
@@ -192,22 +265,16 @@ export const DEMO_EVENTS: WeddingEvent[] = [
   },
   {
     id: 'mandap',
-    title: 'Mandap Muhurat',
+    title: 'Mandap Muhurat & Pheras',
     date: 'Saturday, 13 Feb',
-    time: '4:30 PM – 8:00 PM',
+    time: '4:30 PM Onwards',
     venue: 'Lakeside Jharokha Mandap',
-    venueArea: 'Heritage Waterfront · Main Gate',
-    mapCoordinates: '24.5677° N, 73.6778° E',
-    valetNote: 'Dedicated Baraat assembly at Royal Forecourt at 4:00 PM sharp',
     description:
-      'Sunset Baraat procession followed by Vedic pheras under a carved floral mandap overlooking the calm lake.',
-    weatherTip: 'Lakeside dusk cools quickly — shawls will also be provided at seating.',
-    accessLevel: 'family-only',
+      'Royal Baraat arrival followed by sacred Vedic pheras under a carved floral mandap.',
     dressCodeTitle: 'Royal Heritage Silk',
-    dressCodeNote:
-      'Traditional Kanjeevaram sarees, Banarasi weaves, hand-embroidered sherwanis, and heirloom jewellery.',
+    dressCodeNote: 'Traditional Kanjeevaram sarees, Banarasi weaves, and classic silk sherwanis.',
     swatches: [
-      { name: 'Royal Maroon', hex: '#5A1320' },
+      { name: 'Royal Maroon', hex: '#4A0E17' },
       { name: 'Antique Gold', hex: '#D4AF37' },
       { name: 'Raw Silk', hex: '#EFE3CE' },
       { name: 'Vermilion', hex: '#9E2A2B' },
@@ -220,112 +287,156 @@ export const DEMO_EVENTS: WeddingEvent[] = [
     title: 'Grand Reception',
     date: 'Sunday, 14 Feb',
     time: '7:30 PM Onwards',
-    venue: 'The Grand Durbar Ballroom & Lawn',
-    venueArea: 'Royal Promenade · Valet Gate 1',
-    mapCoordinates: '24.5769° N, 73.6841° E',
-    valetNote: 'Priority express valet drop-off directly at Durbar steps',
+    venue: 'The Grand Durbar Ballroom',
     description:
-      'An evening of candlelit dining, string quartet melodies, heartfelt toasts, and celebratory dancing under the stars.',
-    weatherTip: 'Outdoor heaters arranged across the lawn; formal evening footwear advised.',
-    accessLevel: 'all-guests',
-    dressCodeTitle: 'Black Tie & Regal Gold',
-    dressCodeNote:
-      'Structured bandhgalas, tailored tuxedos, metallic tissue sarees, or contemporary evening gowns.',
+      'Candlelit royal dinner, heartfelt toasts, and an evening of music celebrating the newlyweds.',
+    dressCodeTitle: 'Regal Evening Gold',
+    dressCodeNote: 'Tailored bandhgalas, evening gowns, or shimmering gold-tissue sarees.',
     swatches: [
-      { name: 'Obsidian', hex: '#1E1A18' },
+      { name: 'Velvet Black', hex: '#1E1A18' },
       { name: 'Champagne Gold', hex: '#DFC583' },
       { name: 'Deep Wine', hex: '#4A0E17' },
-      { name: 'Pearl', hex: '#F4EFE6' },
+      { name: 'Pearl Ivory', hex: '#F4EFE6' },
     ],
     image: GENERATED_IMAGES.modernGold,
     imagePosition: 'object-right',
   },
 ];
 
-export const COMPARISON_ITEMS = [
+export const VIDEO_SAMPLES: VideoSample[] = [
   {
-    category: 'Guest Access',
-    pdf: 'Lost deep inside WhatsApp chats as a 14 MB document nobody re-downloads.',
-    mangal: 'One memorable, instant-loading link (e.g. aaravwedananya.com) that opens cleanly on any phone.',
+    id: 'royal-palace-reel',
+    title: 'Royal Palace Save-the-Date',
+    category: 'Cinematic 9:16 WhatsApp Video',
+    duration: '0:35',
+    coupleNames: 'Aarav & Ananya',
+    dateLine: '12 – 14 February 2027',
+    venueLine: 'Udaipur, Rajasthan',
+    musicMood: 'Soft Shehnai & Flute Instrumental',
+    image: GENERATED_IMAGES.weddingVideoCouple,
+    imagePosition: 'object-center',
+    accentTone: '#D4AF37',
+    scenes: [
+      {
+        kicker: 'SHREE GANESHAYA NAMAH',
+        headline: 'Save The Date',
+        subline: 'Two families, one timeless celebration',
+      },
+      {
+        kicker: 'TOGETHER WITH THEIR FAMILIES',
+        headline: 'Aarav & Ananya',
+        subline: '12 · 13 · 14 February 2027',
+      },
+      {
+        kicker: 'HALDI · SANGEET · SHUBH VIVAH',
+        headline: 'City Palace, Udaipur',
+        subline: 'Formal invitation & link to follow',
+      },
+    ],
   },
   {
-    category: 'Visual Quality',
-    pdf: 'Pinch-to-zoom blurry pages with cramped timings and tiny unreadable text on mobile.',
-    mangal: 'Bespoke event artwork tailored to your Haldi, Mehndi, Mandap, and Reception palettes.',
+    id: 'marigold-haldi-reel',
+    title: 'Festive Multi-Event Video Invite',
+    category: 'Haldi · Mehndi · Wedding Reel',
+    duration: '0:45',
+    coupleNames: 'Dev & Kriti',
+    dateLine: '18 – 20 January 2027',
+    venueLine: 'Jaipur Heritage Courtyard',
+    musicMood: 'Acoustic Folk & Dhol Beats',
+    image: GENERATED_IMAGES.haldiMarigold,
+    imagePosition: 'object-center',
+    accentTone: '#F7E8BA',
+    scenes: [
+      {
+        kicker: 'YOU ARE CORDIALLY INVITED',
+        headline: 'Dev & Kriti',
+        subline: 'A joyful celebration of love & tradition',
+      },
+      {
+        kicker: 'DAY 1 · 18 JAN · 10:30 AM',
+        headline: 'Haldi & Mehndi',
+        subline: 'Marigold Lawn · Dress in Yellow & Green',
+      },
+      {
+        kicker: 'DAY 2 · 19 JAN · 7:00 PM',
+        headline: 'Shubh Vivah & Dinner',
+        subline: 'Jaipur Heritage Courtyard · Valet Gate 1',
+      },
+    ],
   },
   {
-    category: 'Navigation & Attire',
-    pdf: 'Guests keep calling your parents on the wedding morning asking for venue pins and dress codes.',
-    mangal: 'One-tap Google Maps valet pins, live dress code color swatches, and local weather tips.',
-  },
-  {
-    category: 'Event Privacy',
-    pdf: 'You have to design, export, and track 4 separate PDF files for close family vs. office colleagues.',
-    mangal: 'PIN-protected guest passes show each guest only the events they are invited to — from one link.',
-  },
-  {
-    category: 'RSVP Management',
-    pdf: 'Manual Excel spreadsheets patched together from scattered WhatsApp "Congrats!" replies.',
-    mangal: 'Built-in Smart RSVP tracking guest count, event attendance, and Jain/Veg dietary preferences.',
+    id: 'emerald-evening-reel',
+    title: 'Emerald Couture Reception Reel',
+    category: 'Luxury Animated Motion Card',
+    duration: '0:30',
+    coupleNames: 'Rohan & Diya',
+    dateLine: '06 December 2026',
+    venueLine: 'Taj Lands End, Mumbai',
+    musicMood: 'Warm Violin & Sitar Fusion',
+    image: GENERATED_IMAGES.emeraldEcard,
+    imagePosition: 'object-center',
+    accentTone: '#E9D18C',
+    scenes: [
+      {
+        kicker: 'THE MEHTA & KAPOOR FAMILIES',
+        headline: 'Grand Reception',
+        subline: 'An evening of dining, music & blessings',
+      },
+      {
+        kicker: 'CELEBRATING THE NEWLYWEDS',
+        headline: 'Rohan & Diya',
+        subline: 'Sunday, 6th December · 7:30 PM Onwards',
+      },
+      {
+        kicker: 'VENUE & HOSPITALITY',
+        headline: 'Taj Lands End, Mumbai',
+        subline: 'Tap WhatsApp link for Google Maps Pin',
+      },
+    ],
   },
 ];
 
-export const FEATURES_LIST = [
+export const ECARD_SAMPLES: ECardSample[] = [
   {
-    id: 'artwork',
-    number: '01',
-    title: 'Bespoke Event Artwork',
-    description:
-      'Custom digital illustrations crafted around your actual outfit palette, floral decor moodboard, and heritage venue architecture — never recycled templates.',
-    detail: 'Tailored for every ceremony',
-    icon: 'palette',
+    id: 'royal-kankotri',
+    title: 'Royal Velvet E-Kankotri',
+    styleLabel: 'Traditional Shubh Vivah Card',
+    aspectNote: 'HD Mobile Card + WhatsApp PDF',
+    blessingLine: '॥ श्री गणेशाय नमः ॥',
+    coupleNames: 'Aarav & Ananya',
+    parentsLine: 'Smt. Meena & Shri Rajeshwar Sharma cordially invite you',
+    dateLine: 'Saturday, 13th February 2027 · 4:30 PM',
+    venueLine: 'City Palace Courtyard, Udaipur',
+    image: GENERATED_IMAGES.royalKankotri,
+    themeVariant: 'velvet-ivory',
   },
   {
-    id: 'privacy',
-    number: '02',
-    title: 'Smart Event-Specific Privacy',
-    description:
-      'Share one refined link with everyone while discreet guest passes or 4-digit PINs control who sees intimate Haldi & Pheras versus the Grand Reception.',
-    detail: 'Zero awkward separate PDFs',
-    icon: 'lock',
+    id: 'emerald-lotus-card',
+    title: 'Emerald Gold Lotus E-Card',
+    styleLabel: 'Save-the-Date & Reception Card',
+    aspectNote: 'Gold-Foil Aesthetic · Clickable Map Link',
+    blessingLine: 'TOGETHER WITH THEIR FAMILIES',
+    coupleNames: 'Rohan & Diya',
+    parentsLine: 'Request the honour of your presence at their Wedding Reception',
+    dateLine: 'Sunday, 6th December 2026 · 7:30 PM',
+    venueLine: 'The Grand Ballroom, New Delhi',
+    image: GENERATED_IMAGES.emeraldEcard,
+    themeVariant: 'emerald-gold',
   },
   {
-    id: 'maps',
-    number: '03',
-    title: 'One-Tap Venue & Valet Maps',
-    description:
-      'Direct Google Maps deep links pinned to the exact hotel portico or valet gate, paired with airport transfer timings and concierge contact buttons.',
-    detail: 'Exact portico coordinates',
-    icon: 'map',
+    id: 'marigold-haldi-card',
+    title: 'Sunlit Marigold Ceremony Card',
+    styleLabel: 'Haldi & Mehndi Function E-Card',
+    aspectNote: 'Matching Multi-Function Card Set',
+    blessingLine: 'LET THE CELEBRATIONS BEGIN',
+    coupleNames: 'Kabir & Meera',
+    parentsLine: 'Join us for Haldi showers, folk music & festive afternoon lunch',
+    dateLine: 'Friday, 20th November 2026 · 11:00 AM',
+    venueLine: 'Surya Courtyard Lawn, South Goa',
+    image: GENERATED_IMAGES.haldiMarigold,
+    themeVariant: 'marigold-sandstone',
   },
-  {
-    id: 'wardrobe',
-    number: '04',
-    title: 'Live Wardrobe & Weather Guide',
-    description:
-      'Interactive dress-code color swatches, fabric suggestions, and venue-specific weather advisories so every guest arrives dressed comfortably and in sync.',
-    detail: 'Visual swatch popups',
-    icon: 'shirt',
-  },
-  {
-    id: 'rsvp',
-    number: '05',
-    title: 'Automated RSVP & Google Sheets Sync',
-    description:
-      'Capture attendance per ceremony, headcount, arrival flights, and dietary requirements (Pure Veg, Jain, Allergies) synced straight into a live planning sheet.',
-    detail: 'Real-time headcount clarity',
-    icon: 'check',
-  },
-  {
-    id: 'memory',
-    number: '06',
-    title: 'Post-Wedding Digital Memory Book',
-    description:
-      'After the celebrations conclude, your wedding URL transforms into a lasting keepsake housing 9:16 Reels highlights, curated galleries, and guest blessings.',
-    detail: 'Keepsake that lives beyond the day',
-    icon: 'book',
-  },
-] as const;
+];
 
 export interface PricingTier {
   id: string;
@@ -340,51 +451,49 @@ export interface PricingTier {
 
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: 'Digital Wedding Card / E-Kankotri',
-    name: 'Digital Wedding Card & E-Kankotri',
-    price: '₹2,000',
+    id: 'Digital E-Card & E-Kankotri',
+    name: 'Digital E-Card & E-Kankotri',
+    price: '₹1,500',
     paymentUrl: 'https://rzp.io/rzp/mangalpixel-ecard',
-    subtitle: 'Simple, elegant mobile wedding card & digital Kankotri ready to share on WhatsApp.',
+    subtitle: 'Designer wedding card, Save-the-Date, or traditional E-Kankotri ready for WhatsApp.',
     turnaround: 'Starting price · Delivered in 2–3 days',
     features: [
-      'Clean single-page digital wedding card / E-Kankotri',
+      'Custom digital wedding card / E-Kankotri design',
       'Couple, parents & family invitation details',
       'Event dates & timings (up to 3 functions)',
-      'One-tap Google Maps venue location link',
-      'Instant WhatsApp sharing link (no app required)',
+      'Clickable Google Maps venue location link',
+      'Crisp HD WhatsApp-ready format (no app needed)',
     ],
   },
   {
-    id: 'Custom Wedding Invitation Website',
-    name: 'Custom Wedding Invitation Website',
-    price: '₹4,999',
+    id: 'Wedding Invitation Website',
+    name: 'Wedding Invitation Website',
+    price: '₹3,499',
     paymentUrl: 'https://rzp.io/rzp/mangalpixel-invite',
-    subtitle: 'Personalized wedding invitation website customized to your family theme and ceremonies.',
+    subtitle: 'Personalized interactive wedding invitation website crafted around your wedding theme.',
     popular: true,
-    turnaround: 'Starting price · Draft in 3–5 days',
+    turnaround: 'Starting price · Live draft in 3–5 days',
     features: [
-      'Everything in Digital Wedding Card & E-Kankotri',
-      'Custom website design matching your wedding colors',
+      'Everything in Digital E-Card & E-Kankotri',
+      'Custom mobile-first wedding invitation website',
       'All ceremonies (Haldi, Mehndi, Mandap & Reception)',
-      'Live countdown timer & dress code guide',
-      'Built-in RSVP form for easy guest tracking',
-      'Separate event visibility for close family & general guests',
+      'Live countdown timer & dress code color guide',
     ],
   },
   {
-    id: 'Bespoke Family Wedding Website',
-    name: 'Bespoke Family Wedding Website',
+    id: 'Complete Wedding Suite',
+    name: 'Complete Wedding Suite',
     price: '₹8,999',
     paymentUrl: 'https://rzp.io/rzp/mangalpixel-bespoke',
-    subtitle: 'Fully customized multi-event wedding invite website tailored to your exact preferences.',
-    turnaround: 'Starting price · Custom based on requirements',
+    subtitle: 'Website + 9:16 Wedding Invitation Video + Matching E-Kankotri Cards in one royal theme.',
+    turnaround: 'Starting price · Varies by customization',
     features: [
-      'Everything in Custom Wedding Invitation Website',
-      'Personal wedding domain (e.g. aaravwedsananya.com)',
-      'Custom event artwork & couple photo gallery',
-      'Bilingual invite option (English + Hindi / Gujarati)',
-      'Guest travel, hotel stay & valet directions guide',
-      'Free schedule & timing updates until the wedding day',
+      'Custom Wedding Invitation Website + Personal Domain',
+      '9:16 Vertical Wedding Invitation / Save-the-Date Video',
+      'Matching set of E-Kankotri & Ceremony E-Cards',
+      'Bilingual option (English + Hindi / Gujarati)',
+      'Couple photo gallery & guest travel directions',
+      'Free timing & detail updates until the wedding day',
     ],
   },
 ];
@@ -392,51 +501,211 @@ export const PRICING_TIERS: PricingTier[] = [
 export const PROCESS_STEPS = [
   {
     number: '01',
-    title: 'Share Your Story & Events',
-    duration: '10-minute WhatsApp or call brief',
+    title: 'Share Your Details or Template Code',
+    duration: '10-minute chat',
     description:
-      'Send us your event schedule, outfit palette, venue names, and any family traditions you want highlighted. No lengthy forms required.',
+      'Pick a template code (like MP-01) or send your wedding dates, ceremony list, and preferred style — royal, floral, or traditional Kankotri.',
   },
   {
     number: '02',
-    title: 'Design & Interactive Draft',
-    duration: 'Review live on your phone in 3–5 days',
+    title: 'Preview Your Live Sample',
+    duration: 'Ready in 2–5 days',
     description:
-      'Our designers craft your custom artwork and interactive website prototype so you can tap through every transition and RSVP screen on your own phone.',
+      'We design your website, invitation video, or E-Kankotri and share a live preview on your phone for family review and edits.',
   },
   {
     number: '03',
-    title: 'Go Live & Share',
-    duration: 'One sleek link ready for WhatsApp',
+    title: 'Share Effortlessly With Guests',
+    duration: 'One tap on WhatsApp',
     description:
-      'Once approved, we publish to your personal wedding URL with private guest passes configured — ready to forward with a rich WhatsApp link preview.',
+      'Receive your final HD E-Cards, vertical wedding video, or live website link — polished and ready to forward to every relative and friend.',
   },
 ];
 
 export const FAQ_ITEMS = [
   {
-    question: 'How long does it take to build our wedding website?',
+    question: 'What is included in the ₹1,500 starting package?',
     answer:
-      'A Digital Wedding Card & E-Kankotri is delivered within 2 to 3 days. For our Custom Wedding Invitation Website and Bespoke Family Wedding Website packages, we share your first live draft within 3 to 5 days and publish as soon as your family approves the details.',
+      'Starting at ₹1,500, we craft a bespoke Digital Wedding Card / E-Kankotri customized with your family names, ceremony timings, and clickable venue map links. Pricing increases simply based on extra pages, videos, or website customization you choose.',
   },
   {
-    question: 'Can we hide certain events from specific guests?',
+    question: 'Can we order only a Wedding Invitation Video or only E-Cards?',
     answer:
-      'Yes. We set up discreet guest passes (unique links or a clean 4-digit PIN) so close family members view all ceremonies like Haldi, Mehndi, and Pheras, while office colleagues or reception-only guests only see the Grand Reception card and RSVP options.',
+      'Yes! You can pick any E-Card template code and DM us on Instagram (@mangalpixel), order a standalone 9:16 Wedding Invitation Video, a Wedding Invitation Website, or combine all three in one matching royal suite.',
   },
   {
-    question: 'Does it work on both iPhone and Android without an app?',
+    question: 'Do you make invites in Hindi, Gujarati, or regional languages?',
     answer:
-      'Completely. Your guests simply tap the link inside WhatsApp and the entire interactive experience opens instantaneously in Safari or Chrome — no app downloads, no logins, and crisp readability even for elders.',
+      'Absolutely. We design traditional E-Kankotri and bilingual wedding websites in English, Hindi, Gujarati, Marathi, and other Indian languages so elders and younger guests alike enjoy reading them.',
   },
   {
-    question: 'Can we update timings or venue details after sharing the link?',
+    question: 'How fast can we get our wedding invitation ready?',
     answer:
-      'Absolutely — that is one of the biggest advantages over static PDFs. If your Baraat moves by 30 minutes or a venue hall changes, just message our team on WhatsApp and we update the live link within minutes so every guest sees the latest schedule.',
+      'Digital E-Cards and E-Kankotri are delivered in 2 to 3 days. Custom Wedding Invitation Websites and Invitation Videos take 3 to 5 days for the first preview, with fast revisions before your auspicious sharing date.',
+  },
+];
+
+export const ECARD_CATEGORIES: { id: ECardTemplateCategory; label: string }[] = [
+  { id: 'all', label: 'All E-Cards' },
+  { id: 'royal-kankotri', label: 'Royal Kankotri' },
+  { id: 'save-the-date', label: 'Save the Date' },
+  { id: 'south-indian', label: 'South Indian' },
+  { id: 'anand-karaj', label: 'Anand Karaj' },
+  { id: 'haldi-reception', label: 'Haldi & Reception' },
+];
+
+export const ECARD_TEMPLATES: ECardTemplate[] = [
+  {
+    code: 'MP-01',
+    id: 'mp-01-peacock-kankotri',
+    title: 'Royal Peacock Jharokha Kankotri',
+    category: 'royal-kankotri',
+    categoryLabel: 'Royal Kankotri',
+    tradition: 'Gujarati · Marwari · North Indian',
+    price: '₹1,500',
+    blessingLine: '॥ श्री गणेशाय नमः ॥',
+    coupleNames: 'Aarav & Ananya',
+    parentsLine: 'Smt. Meena & Shri Rajeshwar Mehta invite you',
+    dateLine: 'Sat, 13 Feb 2027 · 4:30 PM',
+    venueLine: 'City Palace Courtyard, Udaipur',
+    image: GENERATED_IMAGES.peacockKankotri,
+    textTone: 'gold-on-dark',
+    contentInsetClass: 'pt-[37%] pb-[24%] px-[24%]',
   },
   {
-    question: 'Do you support NRI and international destination weddings?',
-    answer:
-      'Yes. We work regularly with couples across the US, UK, UAE, Canada, Australia, and Singapore hosting weddings in Udaipur, Goa, Jaipur, Mumbai, or abroad. We support multi-timezone calendar invites, international travel guides, and seamless online payments.',
+    code: 'MP-02',
+    id: 'mp-02-temple-kalyanam',
+    title: 'Temple Gopuram Kalyanam',
+    category: 'south-indian',
+    categoryLabel: 'South Indian',
+    tradition: 'Tamil · Telugu · Kannada Muhurtham',
+    price: '₹1,500',
+    blessingLine: 'SHUBHA MUHURTHAM',
+    coupleNames: 'Karthik & Lakshmi',
+    parentsLine: 'Together with their parents seek your blessings',
+    dateLine: 'Sun, 21 Feb 2027 · 9:15 AM',
+    venueLine: 'Sri Kapaleeshwarar Mandapam, Chennai',
+    image: GENERATED_IMAGES.southIndianKalyanam,
+    textTone: 'gold-on-dark',
+    contentInsetClass: 'pt-[38%] pb-[24%] px-[26%]',
+  },
+  {
+    code: 'MP-03',
+    id: 'mp-03-blush-anand-karaj',
+    title: 'Blush Lotus Anand Karaj',
+    category: 'anand-karaj',
+    categoryLabel: 'Anand Karaj',
+    tradition: 'Sikh · Punjabi Morning Ceremony',
+    price: '₹1,500',
+    blessingLine: 'ੴ IK ONKAR',
+    coupleNames: 'Kabir & Simran',
+    parentsLine: 'Cordially invite you to their Anand Karaj',
+    dateLine: 'Sat, 06 Mar 2027 · 10:30 AM',
+    venueLine: 'Gurudwara Sahib & Rose Lawn, Chandigarh',
+    image: GENERATED_IMAGES.punjabiAnandKaraj,
+    textTone: 'maroon-on-light',
+    contentInsetClass: 'pt-[41%] pb-[18%] px-[21%]',
+  },
+  {
+    code: 'MP-04',
+    id: 'mp-04-pastel-savethedate',
+    title: 'Peach Rose Cotton Save-the-Date',
+    category: 'save-the-date',
+    categoryLabel: 'Save the Date',
+    tradition: 'Modern Minimal · Destination Wedding',
+    price: '₹1,500',
+    blessingLine: 'SAVE THE DATE',
+    coupleNames: 'Rohan & Diya',
+    parentsLine: 'Are tying the knot — formal invite to follow',
+    dateLine: '05 – 07 December 2026',
+    venueLine: 'Jaipur, Rajasthan',
+    image: GENERATED_IMAGES.pastelSaveTheDate,
+    textTone: 'maroon-on-light',
+    contentInsetClass: 'pt-[35%] pb-[26%] px-[24%]',
+  },
+  {
+    code: 'MP-05',
+    id: 'mp-05-emerald-lotus',
+    title: 'Emerald Gold Lotus Reception',
+    category: 'haldi-reception',
+    categoryLabel: 'Haldi & Reception',
+    tradition: 'Grand Reception · Cocktail Evening',
+    price: '₹1,500',
+    blessingLine: 'GRAND RECEPTION',
+    coupleNames: 'Vikram & Tara',
+    parentsLine: 'Join us for dinner, music & warm toasts',
+    dateLine: 'Sun, 14 Feb 2027 · 7:30 PM',
+    venueLine: 'Taj Lands End, Mumbai',
+    image: GENERATED_IMAGES.emeraldEcard,
+    textTone: 'gold-on-dark',
+    contentInsetClass: 'pt-[33%] pb-[25%] px-[24%]',
+  },
+  {
+    code: 'MP-06',
+    id: 'mp-06-velvet-wax-kankotri',
+    title: 'Maroon Velvet Wax-Seal Kankotri',
+    category: 'royal-kankotri',
+    categoryLabel: 'Royal Kankotri',
+    tradition: 'Classic Gujarati · Heritage Stationery',
+    price: '₹1,500',
+    blessingLine: '॥ શુભ વિવાહ ॥',
+    coupleNames: 'Dev & Kriti',
+    parentsLine: 'With the blessings of elders, please grace the occasion',
+    dateLine: 'Fri, 19 Feb 2027 · 6:00 PM',
+    venueLine: 'Courtyard Palace, Ahmedabad',
+    image: GENERATED_IMAGES.royalKankotri,
+    textTone: 'photo-scrim',
+    contentInsetClass: 'pt-[24%] pb-[20%] px-[16%]',
+  },
+  {
+    code: 'MP-07',
+    id: 'mp-07-marigold-haldi',
+    title: 'Sunlit Marigold Haldi Invite',
+    category: 'haldi-reception',
+    categoryLabel: 'Haldi & Reception',
+    tradition: 'Haldi Carnival · Mehndi Morning',
+    price: '₹1,500',
+    blessingLine: 'HALDI CARNIVAL',
+    coupleNames: 'Arjun & Nisha',
+    parentsLine: 'Come dressed in marigold yellow & warm ivory',
+    dateLine: 'Fri, 12 Feb 2027 · 10:30 AM',
+    venueLine: 'Surya Sandstone Courtyard, Jaipur',
+    image: GENERATED_IMAGES.haldiMarigold,
+    textTone: 'photo-scrim',
+    contentInsetClass: 'pt-[22%] pb-[18%] px-[14%]',
+  },
+  {
+    code: 'MP-08',
+    id: 'mp-08-goa-savethedate',
+    title: 'Coastal Palms Save-the-Date',
+    category: 'save-the-date',
+    categoryLabel: 'Save the Date',
+    tradition: 'Goa Beach · Botanical Destination',
+    price: '₹1,500',
+    blessingLine: 'WE ARE GETTING MARRIED',
+    coupleNames: 'Siddharth & Riya',
+    parentsLine: 'Pack your resort wear for three days by the sea',
+    dateLine: '20 – 22 November 2026',
+    venueLine: 'Casa Bela Vista, South Goa',
+    image: GENERATED_IMAGES.goaBotanical,
+    textTone: 'photo-scrim',
+    contentInsetClass: 'pt-[22%] pb-[18%] px-[14%]',
+  },
+  {
+    code: 'MP-09',
+    id: 'mp-09-travertine-reception',
+    title: 'Candlelit Travertine Reception',
+    category: 'haldi-reception',
+    categoryLabel: 'Haldi & Reception',
+    tradition: 'Contemporary Luxury · Evening Gala',
+    price: '₹1,500',
+    blessingLine: 'RECEPTION DINNER',
+    coupleNames: 'Pranav & Isha',
+    parentsLine: 'Request the pleasure of your company',
+    dateLine: 'Sat, 12 Dec 2026 · 8:00 PM',
+    venueLine: 'The Travertine Pavilion, New Delhi',
+    image: GENERATED_IMAGES.modernGold,
+    textTone: 'photo-scrim',
+    contentInsetClass: 'pt-[22%] pb-[18%] px-[14%]',
   },
 ];

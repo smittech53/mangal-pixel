@@ -4,23 +4,24 @@
   --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --color-maroon: #4A0E17;
-  --color-maroon-dark: #24060B;
-  --color-maroon-soft: #631823;
+  --color-velvet: #22060B;
+  --color-crimson: #5B0E1A;
+  --color-marigold: #E09128;
   --color-gold: #D4AF37;
-  --color-gold-deep: #B58E24;
-  --color-champagne: #F3E5AB;
-  --color-ivory: #FDF8F0;
-  --color-ivory-warm: #F6EDE0;
-  --color-espresso: #2C1E1A;
-  --color-espresso-muted: #62504A;
+  --color-gold-light: #F3D98B;
+  --color-champagne: #FAF0D1;
+  --color-emerald-royal: #0F3D31;
+  --color-silk: #FBF5E9;
+  --color-sandalwood: #F3E6CE;
+  --color-espresso: #2A1612;
+  --color-espresso-muted: #664C44;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FDF8F0;
-    color: #2C1E1A;
+    background-color: #FBF5E9;
+    color: #2A1612;
     scroll-behavior: smooth;
   }
 
@@ -29,12 +30,56 @@
   }
 }
 
+/* Warm silk parchment paper texture background for light wedding stationery sections */
+.bg-silk-paper {
+  background-color: #FBF5E9;
+  background-image:
+    radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 0),
+    radial-gradient(rgba(91, 14, 26, 0.04) 1px, transparent 0);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Rich ceremonial royal crimson & velvet damask-inspired glow */
+.bg-royal-velvet {
+  background-color: #22060B;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(224, 145, 40, 0.16), transparent 42%),
+    radial-gradient(circle at 80% 25%, rgba(15, 61, 49, 0.22), transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(91, 14, 26, 0.45), transparent 60%);
+}
+
+/* Gold foil headline gradient */
+.text-gold-foil {
+  background: linear-gradient(135deg, #FBF0C4 0%, #E2B842 45%, #FFF4D2 72%, #C99824 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @keyframes gentleFloat {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
     transform: translateY(-6px);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) translateX(0px) rotate(0deg);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(160px) translateX(28px) rotate(140deg);
   }
 }
 
@@ -49,14 +94,23 @@
   }
 }
 
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(0, -2%, 0);
+  }
+}
+
 @keyframes confettiDrop {
   0% {
     opacity: 1;
-    transform: translateY(-10px) rotate(0deg) scale(1);
+    transform: translateY(-8px) rotate(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translateY(72px) rotate(220deg) scale(0.75);
+    transform: translateY(68px) rotate(220deg) scale(0.75);
   }
 }
 
@@ -64,15 +118,22 @@
   animation: gentleFloat 6s ease-in-out infinite;
 }
 
+.animate-petal-drift {
+  animation: petalDrift 9s ease-in-out infinite;
+}
+
 .animate-fade-in-scale {
-  animation: fadeInScale 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInScale 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ken-burns {
+  animation: slowKenBurns 10s ease-out infinite alternate;
 }
 
 .animate-confetti-drop {
   animation: confettiDrop 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Subtle luxury scrollbar for embedded demo frames */
 .demo-scroll::-webkit-scrollbar {
   width: 5px;
 }
@@ -80,7 +141,7 @@
   background: transparent;
 }
 .demo-scroll::-webkit-scrollbar-thumb {
-  background: rgba(181, 142, 36, 0.35);
+  background: rgba(212, 175, 55, 0.4);
   border-radius: 9999px;
 }
 
@@ -89,7 +150,9 @@
     scroll-behavior: auto;
   }
   .animate-gentle-float,
+  .animate-petal-drift,
   .animate-fade-in-scale,
+  .animate-ken-burns,
   .animate-confetti-drop {
     animation: none !important;
     transition: none !important;

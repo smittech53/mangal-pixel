@@ -1,268 +1,214 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight, MapPin, CalendarCheck, Sparkles, Shirt } from 'lucide-react';
-import { ArtImage, LotusPixelLogo } from './BrandMotifs';
-import { GENERATED_IMAGES } from '../data/weddingData';
+import React from 'react';
+import { ArrowRight, Play, Globe, MailOpen } from 'lucide-react';
+import {
+  ArtImage,
+  LotusPixelLogo,
+  RoyalArchCrest,
+  RoyalCornerOrnament,
+} from './BrandMotifs';
+import { GENERATED_IMAGES, ShowcaseCategory } from '../data/weddingData';
 
 interface HeroSectionProps {
-  onExploreDemo: (focusTab?: 'events' | 'rsvp' | 'guide') => void;
+  onExploreGallery: (category: ShowcaseCategory) => void;
 }
 
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
+const FLOATING_PETALS = [
+  { left: '9%', delay: '0s', duration: '9s', color: '#E09128', size: 'w-2 h-2.5' },
+  { left: '24%', delay: '2.2s', duration: '11s', color: '#F3D98B', size: 'w-1.5 h-2' },
+  { left: '46%', delay: '1.1s', duration: '10s', color: '#D4AF37', size: 'w-2 h-2' },
+  { left: '72%', delay: '3.4s', duration: '9.5s', color: '#E09128', size: 'w-2 h-2.5' },
+  { left: '88%', delay: '0.8s', duration: '11.5s', color: '#F3D98B', size: 'w-1.5 h-2' },
+];
 
-// Target sample wedding date ~54 days from Dec 19, 2026 -> Feb 12, 2027 16:30 IST
-const TARGET_WEDDING_DATE = new Date('2027-02-12T11:00:00Z').getTime();
-
-function computeTimeLeft(): TimeLeft {
-  const now = Date.now();
-  const diff = Math.max(0, TARGET_WEDDING_DATE - now);
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-  return { days, hours, minutes, seconds };
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreDemo }) => {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(computeTimeLeft);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setTimeLeft(computeTimeLeft());
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const pad = (val: number) => String(val).padStart(2, '0');
-
+export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreGallery }) => {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#FDF8F0] pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28"
+      className="relative overflow-hidden bg-[#22060B] text-[#FAF5EC] pt-8 pb-16 sm:pt-12 sm:pb-22 lg:pt-14 lg:pb-26 border-b-2 border-[#D4AF37]/35"
     >
-      {/* Subtle warm radial glow behind phone frame — restrained luxury depth */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 w-[620px] h-[620px] rounded-full opacity-35 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(212,175,55,0.22) 0%, rgba(74,14,23,0.06) 52%, transparent 75%)',
-        }}
-      />
+      {/* Full-Bleed Grand Royal Indian Wedding Celebration Backdrop */}
+      <div className="absolute inset-0">
+        <ArtImage
+          src={GENERATED_IMAGES.celebrationHero}
+          alt="Grand royal Indian wedding celebration courtyard with marigolds, glowing diyas, and mandap"
+          className="w-full h-full object-cover object-center scale-[1.02]"
+          fallbackTitle="Mangal Pixel Celebration"
+        />
+        {/* Layered warm crimson-velvet scrim for luminous gold readability while preserving the celebration glow */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#22060B]/84 via-[#2A070F]/72 to-[#1C0408]/95" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(224,145,40,0.16) 0%, rgba(34,6,11,0.55) 75%)',
+          }}
+        />
+      </div>
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Editorial Column */}
-          <div className="lg:col-span-7 max-w-2xl">
-            {/* Quiet unboxed studio kicker */}
-            <p className="text-xs sm:text-[13px] font-medium tracking-[0.14em] text-[#8A6914] mb-5">
-              Bespoke Digital Wedding Studio · Pan-India &amp; Global NRI
-            </p>
+      {/* Subtle Floating Marigold & Gold Shimmer Motes */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {FLOATING_PETALS.map((petal, idx) => (
+          <span
+            key={idx}
+            className={`absolute top-6 rounded-full animate-petal-drift opacity-0 ${petal.size}`}
+            style={{
+              left: petal.left,
+              animationDelay: petal.delay,
+              animationDuration: petal.duration,
+              backgroundColor: petal.color,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-8">
+        {/* Grand Centered Royal Wedding Invitation Card Frame */}
+        <div className="relative rounded-[2rem] bg-[#22060B]/74 backdrop-blur-md border border-[#D4AF37]/50 px-6 py-10 sm:px-12 sm:py-14 lg:px-16 lg:py-16 shadow-[0_32px_90px_rgba(10,1,3,0.65)] text-center">
+          {/* Inner Delicate Gold Double Border */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-[1.5rem] border border-[#D4AF37]/25"
+          />
+          <RoyalCornerOrnament position="tl" />
+          <RoyalCornerOrnament position="tr" />
+          <RoyalCornerOrnament position="bl" />
+          <RoyalCornerOrnament position="br" />
+
+          {/* Ceremonial Arch Crown & Auspicious Blessing */}
+          <div className="relative flex flex-col items-center">
+            <RoyalArchCrest className="w-40 sm:w-52 h-8 mb-2" color="#E6C155" />
+
+            <div className="flex items-center gap-2.5 mb-4">
+              <LotusPixelLogo className="w-6 h-6" accentColor="#D4AF37" strokeColor="#FAF0D1" />
+              <span className="text-xs sm:text-[13px] font-medium tracking-[0.22em] text-[#F3D98B]">
+                ॥ शुभ विवाह डिजिटल आमंत्रण ॥
+              </span>
+            </div>
 
             <h1
-              className="font-serif text-[2.45rem] sm:text-[3.35rem] lg:text-[4rem] font-semibold leading-[1.06] tracking-[-0.015em] text-[#2C1E1A] mb-6"
+              className="font-serif text-[2.45rem] sm:text-[3.6rem] lg:text-[4.45rem] font-semibold leading-[1.05] tracking-[-0.01em] text-gold-foil max-w-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Your Wedding Deserves More Than a{' '}
-              <span className="italic text-[#4A0E17]">5-Page PDF.</span>
+              Royal Digital Invitations Made for Indian Celebrations.
             </h1>
 
-            <p className="text-base sm:text-[17px] leading-[1.68] text-[#62504A] max-w-xl mb-8">
-              Interactive wedding websites, bespoke event artwork, one-tap Google Maps, smart RSVP
-              tracking, and live guest guides — all in one sleek link crafted for WhatsApp and
-              modern mobile viewing.
+            <p className="mt-5 text-sm sm:text-[17px] leading-[1.75] text-[#FAF5EC]/88 max-w-2xl">
+              Step into the warmth of marigolds, royal arches, and timeless family hospitality. We
+              craft custom <span className="text-[#F3D98B] font-medium">Wedding Websites</span>,{' '}
+              <span className="text-[#F3D98B] font-medium">Celebration Video Invites</span>, and{' '}
+              <span className="text-[#F3D98B] font-medium">Designer E-Kankotri</span> — starting
+              from ₹1,500.
             </p>
 
-            {/* Dual CTAs: Primary Gold + Secondary Outline */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+            {/* Ceremonial Centered CTAs */}
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
               <button
                 type="button"
-                onClick={() => onExploreDemo('events')}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg text-sm font-semibold text-[#24060B] bg-[#D4AF37] hover:bg-[#C39E2C] shadow-[0_6px_20px_rgba(212,175,55,0.28)] transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A0E17] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDF8F0]"
+                onClick={() => onExploreGallery('websites')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-semibold text-[#22060B] bg-gradient-to-r from-[#F3D98B] via-[#D4AF37] to-[#E6B83C] hover:brightness-105 shadow-[0_10px_32px_rgba(212,175,55,0.35)] transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF0D1]"
               >
-                Explore Live Demo
+                Step Inside the Gallery
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <a
                 href="#packages"
-                className="inline-flex items-center justify-center px-7 py-3.5 rounded-lg text-sm font-semibold text-[#4A0E17] border border-[#4A0E17]/30 hover:border-[#4A0E17] hover:bg-[#4A0E17]/[0.04] transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-semibold text-[#FAF0D1] border border-[#D4AF37]/55 hover:border-[#F3D98B] hover:bg-[#D4AF37]/12 transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
               >
-                View Packages
+                View Packages · From ₹1,500
               </a>
-            </div>
-
-            {/* Quiet Proof Metrics Row */}
-            <div className="pt-6 border-t border-[#4A0E17]/12 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
-              <div>
-                <p className="font-serif text-2xl sm:text-[28px] font-semibold text-[#4A0E17] leading-none tabular-nums">
-                  3–5 Days
-                </p>
-                <p className="mt-1.5 text-xs text-[#62504A]">First live draft on phone</p>
-              </div>
-              <div>
-                <p className="font-serif text-2xl sm:text-[28px] font-semibold text-[#4A0E17] leading-none tabular-nums">
-                  Zero Apps
-                </p>
-                <p className="mt-1.5 text-xs text-[#62504A]">Opens instantly via WhatsApp</p>
-              </div>
-              <div>
-                <p className="font-serif text-2xl sm:text-[28px] font-semibold text-[#4A0E17] leading-none tabular-nums">
-                  PIN Ready
-                </p>
-                <p className="mt-1.5 text-xs text-[#62504A]">Private event guest passes</p>
-              </div>
             </div>
           </div>
 
-          {/* Right Column: Floating Smartphone Live Invite Preview */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[335px] sm:max-w-[355px] animate-gentle-float">
-              {/* Decorative antique gold hairline offset frame */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:block absolute -inset-3 rounded-[2.6rem] border border-[#D4AF37]/30 pointer-events-none"
-              />
+          {/* 3 Scalloped Mughal-Arch Celebration Medallions inside the Hero */}
+          <div className="relative mt-11 sm:mt-13 pt-9 border-t border-[#D4AF37]/22">
+            <p className="text-[11px] font-medium tracking-[0.2em] text-[#F3D98B]/85 uppercase mb-6">
+              Tap Any Creation to Experience It Live
+            </p>
 
-              {/* Sleek Smartphone Bezel */}
-              <div className="relative rounded-[2.35rem] bg-[#1C0B0E] p-2.5 shadow-[0_28px_70px_rgba(36,6,11,0.28)] border border-[#D4AF37]/35">
-                {/* Speaker Notch */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-24 h-5 bg-[#1C0B0E] rounded-full flex items-center justify-center">
-                  <span className="w-10 h-1 rounded-full bg-white/15" />
-                </div>
-
-                {/* Inner Live Screen */}
-                <div className="relative rounded-[1.85rem] overflow-hidden bg-[#FDF8F0] text-[#2C1E1A]">
-                  {/* Heritage Hero Media inside Phone */}
-                  <div className="relative h-56 w-full overflow-hidden">
-                    <ArtImage
-                      src={GENERATED_IMAGES.udaipurPalace}
-                      alt="Aarav and Ananya royal Udaipur wedding palace courtyard preview"
-                      className="w-full h-full object-cover object-[center_18%]"
-                      fallbackTitle="Aarav & Ananya"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#24060B] via-[#24060B]/45 to-black/25" />
-
-                    {/* Top URL bar hint */}
-                    <div className="absolute top-8 inset-x-0 flex justify-center">
-                      <span className="text-[10px] tracking-[0.12em] text-[#F3E5AB]/90 font-medium">
-                        aaravwedsananya.com
-                      </span>
-                    </div>
-
-                    {/* Couple Overlay Typography */}
-                    <div className="absolute bottom-4 inset-x-4 text-center">
-                      <div className="flex justify-center mb-1.5">
-                        <LotusPixelLogo
-                          className="w-5 h-5"
-                          accentColor="#D4AF37"
-                          strokeColor="#F3E5AB"
-                        />
-                      </div>
-                      <p className="text-[10px] tracking-[0.2em] text-[#F3E5AB]/90 font-medium">
-                        SHUBH VIVAH · UDAIPUR
-                      </p>
-                      <h2 className="font-serif text-[30px] leading-tight font-semibold text-[#FDF8F0] mt-0.5">
-                        Aarav &amp; Ananya
-                      </h2>
-                      <p className="text-[11px] text-[#F3E5AB]/85 mt-0.5">
-                        12 – 14 February 2027
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Live Countdown Band */}
-                  <div className="bg-[#24060B] px-4 py-3.5 border-y border-[#D4AF37]/25">
-                    <p className="text-[10px] text-center tracking-[0.16em] text-[#F3E5AB]/75 mb-2">
-                      COUNTING DOWN TO MANDAP MUHURAT
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
+              {/* Arch 1: Wedding Website */}
+              <button
+                type="button"
+                onClick={() => onExploreGallery('websites')}
+                className="group relative rounded-t-[110px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#D4AF37]/65 via-[#D4AF37]/25 to-[#D4AF37]/45 transition-transform duration-200 hover:-translate-y-1.5 cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D98B]"
+              >
+                <div className="relative h-56 sm:h-64 rounded-t-[104px] rounded-b-xl overflow-hidden bg-[#160307]">
+                  <ArtImage
+                    src={GENERATED_IMAGES.udaipurPalace}
+                    alt="Royal Udaipur Wedding Website preview"
+                    className="w-full h-full object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-500"
+                    fallbackTitle="Wedding Website"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E050A]/92 via-[#1E050A]/25 to-transparent" />
+                  <div className="absolute bottom-4 inset-x-3">
+                    <span className="inline-flex items-center justify-center gap-1 text-[10px] tracking-[0.16em] text-[#F3D98B] uppercase font-semibold">
+                      <Globe className="w-3 h-3" />
+                      Interactive Link
+                    </span>
+                    <p className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF5EC] leading-tight mt-0.5">
+                      Wedding Websites
                     </p>
-                    <div className="grid grid-cols-4 gap-2 text-center">
-                      {[
-                        { label: 'Days', value: String(timeLeft.days) },
-                        { label: 'Hrs', value: pad(timeLeft.hours) },
-                        { label: 'Min', value: pad(timeLeft.minutes) },
-                        { label: 'Sec', value: pad(timeLeft.seconds) },
-                      ].map((unit) => (
-                        <div
-                          key={unit.label}
-                          className="rounded-lg bg-[#380A12] border border-[#D4AF37]/20 py-1.5"
-                        >
-                          <div className="font-serif text-lg font-semibold text-[#F3E5AB] leading-none tabular-nums">
-                            {unit.value}
-                          </div>
-                          <div className="text-[9px] text-[#FDF8F0]/65 mt-1 tracking-wider">
-                            {unit.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Quick Interactive Actions Inside Phone Preview */}
-                  <div className="p-4 space-y-3">
-                    <div className="flex items-center justify-between text-xs border-b border-[#4A0E17]/10 pb-2.5">
-                      <div>
-                        <p className="font-serif text-base font-semibold text-[#4A0E17] leading-tight">
-                          Mandap Muhurat
-                        </p>
-                        <p className="text-[11px] text-[#62504A]">
-                          Sat, 13 Feb · 4:30 PM · City Palace
-                        </p>
-                      </div>
-                      <span className="text-[11px] font-medium text-[#8A6914]">4 Events</span>
-                    </div>
-
-                    {/* Interactive quick action buttons linking straight to live demo */}
-                    <div className="grid grid-cols-3 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onExploreDemo('guide')}
-                        className="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-xl bg-white border border-[#4A0E17]/12 hover:border-[#D4AF37] text-[#4A0E17] transition-colors cursor-pointer"
-                      >
-                        <MapPin className="w-3.5 h-3.5 text-[#B58E24]" />
-                        <span className="text-[10px] font-semibold whitespace-nowrap">
-                          Venue Pin
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => onExploreDemo('events')}
-                        className="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-xl bg-white border border-[#4A0E17]/12 hover:border-[#D4AF37] text-[#4A0E17] transition-colors cursor-pointer"
-                      >
-                        <Shirt className="w-3.5 h-3.5 text-[#B58E24]" />
-                        <span className="text-[10px] font-semibold whitespace-nowrap">
-                          Dress Code
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => onExploreDemo('rsvp')}
-                        className="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-xl bg-[#4A0E17] hover:bg-[#380910] text-[#F3E5AB] transition-colors cursor-pointer"
-                      >
-                        <CalendarCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                        <span className="text-[10px] font-semibold whitespace-nowrap">
-                          RSVP Now
-                        </span>
-                      </button>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onExploreDemo('events')}
-                      className="w-full py-2 px-3 rounded-lg bg-[#F6EDE0] hover:bg-[#EFE2CE] text-[11px] font-medium text-[#4A0E17] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                    >
-                      <Sparkles className="w-3 h-3 text-[#B58E24]" />
-                      Tap to try full interactive preview below
-                    </button>
                   </div>
                 </div>
-              </div>
+              </button>
+
+              {/* Arch 2: Wedding Celebration Video */}
+              <button
+                type="button"
+                onClick={() => onExploreGallery('videos')}
+                className="group relative rounded-t-[110px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#F3D98B] via-[#D4AF37]/50 to-[#D4AF37]/65 shadow-[0_14px_38px_rgba(212,175,55,0.22)] transition-transform duration-200 hover:-translate-y-1.5 cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D98B]"
+              >
+                <div className="relative h-56 sm:h-64 rounded-t-[104px] rounded-b-xl overflow-hidden bg-[#160307]">
+                  <ArtImage
+                    src={GENERATED_IMAGES.weddingVideoCouple}
+                    alt="Cinematic 9:16 Indian Wedding Video Invite preview"
+                    className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
+                    fallbackTitle="Celebration Videos"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E050A]/92 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 flex items-center justify-center pb-6">
+                    <span className="w-11 h-11 rounded-full bg-[#D4AF37]/95 text-[#22060B] flex items-center justify-center shadow-[0_0_24px_rgba(212,175,55,0.6)] group-hover:scale-105 transition-transform">
+                      <Play className="w-4 h-4 fill-current ml-0.5" />
+                    </span>
+                  </div>
+                  <div className="absolute bottom-4 inset-x-3">
+                    <span className="inline-flex items-center justify-center gap-1 text-[10px] tracking-[0.16em] text-[#F3D98B] uppercase font-semibold">
+                      9:16 Motion Reels
+                    </span>
+                    <p className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF5EC] leading-tight mt-0.5">
+                      Invitation Videos
+                    </p>
+                  </div>
+                </div>
+              </button>
+
+              {/* Arch 3: Royal E-Kankotri & E-Cards */}
+              <button
+                type="button"
+                onClick={() => onExploreGallery('ecards')}
+                className="group relative rounded-t-[110px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#D4AF37]/65 via-[#D4AF37]/25 to-[#D4AF37]/45 transition-transform duration-200 hover:-translate-y-1.5 cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D98B]"
+              >
+                <div className="relative h-56 sm:h-64 rounded-t-[104px] rounded-b-xl overflow-hidden bg-[#160307]">
+                  <ArtImage
+                    src={GENERATED_IMAGES.royalKankotri}
+                    alt="Royal Gold Foil E-Kankotri Card preview"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    fallbackTitle="E-Kankotri"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E050A]/92 via-[#1E050A]/25 to-transparent" />
+                  <div className="absolute bottom-4 inset-x-3">
+                    <span className="inline-flex items-center justify-center gap-1 text-[10px] tracking-[0.16em] text-[#F3D98B] uppercase font-semibold">
+                      <MailOpen className="w-3 h-3" />
+                      Heirloom Cards
+                    </span>
+                    <p className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF5EC] leading-tight mt-0.5">
+                      E-Cards &amp; Kankotri
+                    </p>
+                  </div>
+                </div>
+              </button>
             </div>
           </div>
         </div>

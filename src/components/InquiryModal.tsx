@@ -15,6 +15,7 @@ import { LotusPixelLogo } from './BrandMotifs';
 interface InquiryModalProps {
   isOpen: boolean;
   initialPackage: string;
+  initialNote?: string;
   onClose: () => void;
 }
 
@@ -23,6 +24,7 @@ const WHATSAPP_NUMBER = '919820412345';
 export const InquiryModal: React.FC<InquiryModalProps> = ({
   isOpen,
   initialPackage,
+  initialNote = '',
   onClose,
 }) => {
   const [name, setName] = useState('');
@@ -30,9 +32,9 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
   const [city, setCity] = useState('');
   const [eventCount, setEventCount] = useState('3–4 Events');
   const [selectedPackage, setSelectedPackage] = useState(
-    initialPackage || 'Custom Wedding Invitation Website'
+    initialPackage || 'Wedding Invitation Website'
   );
-  const [notes, setNotes] = useState('');
+  const [notes, setNotes] = useState(initialNote);
   const [formError, setFormError] = useState('');
   const [submittedPayload, setSubmittedPayload] = useState<{
     message: string;
@@ -45,6 +47,12 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
       setSelectedPackage(initialPackage);
     }
   }, [initialPackage]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setNotes(initialNote);
+    }
+  }, [isOpen, initialNote]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -321,9 +329,12 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   >
                     {PRICING_TIERS.map((tier) => (
                       <option key={tier.id} value={tier.name}>
-                        {tier.name} ({tier.price})
+                        {tier.name} (From {tier.price})
                       </option>
                     ))}
+                    <option value="Wedding Invitation Video Only">
+                      Wedding Invitation Video Only (Custom Quote)
+                    </option>
                   </select>
                 </div>
               </div>
@@ -340,7 +351,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="e.g., Royal Udaipur aesthetic, need PIN lock for Haldi & Pheras..."
+                  placeholder="e.g., Royal velvet E-Kankotri in Gujarati, or 9:16 Save-the-Date video..."
                   className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#4A0E17]/18 text-sm text-[#2C1E1A] focus:outline-none focus:border-[#D4AF37] resize-none"
                 />
               </div>

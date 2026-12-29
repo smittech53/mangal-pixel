@@ -1,75 +1,74 @@
 import { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { ComparisonSection } from './components/ComparisonSection';
-import { LiveDemoSection, DemoTabId } from './components/LiveDemoSection';
-import { FeaturesSection } from './components/FeaturesSection';
+import { OfferingsSection } from './components/OfferingsSection';
+import { ECardTemplatesSection } from './components/ECardTemplatesSection';
+import { StudioShowcaseSection } from './components/StudioShowcaseSection';
 import { PricingSection } from './components/PricingSection';
 import { ProcessAndFaqSection } from './components/ProcessAndFaqSection';
 import { InquiryModal } from './components/InquiryModal';
 import { Footer } from './components/Footer';
+import { ShowcaseCategory } from './data/weddingData';
 
 export default function App() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [selectedPackage, setSelectedPackage] = useState('Custom Wedding Invitation Website');
-  const [demoTab, setDemoTab] = useState<DemoTabId>('events');
+  const [selectedPackage, setSelectedPackage] = useState('Wedding Invitation Website');
+  const [prefilledNote, setPrefilledNote] = useState('');
+  const [galleryCategory, setGalleryCategory] = useState<ShowcaseCategory>('websites');
 
-  const openInquiry = (pkgName?: string) => {
+  const openInquiry = (pkgName?: string, note = '') => {
     if (pkgName) {
       setSelectedPackage(pkgName);
     }
+    setPrefilledNote(note);
     setInquiryOpen(true);
   };
 
-  const handleExploreDemo = (focusTab?: DemoTabId) => {
-    if (focusTab) {
-      setDemoTab(focusTab);
+  const handleJumpToCreation = (category: ShowcaseCategory) => {
+    if (category === 'ecards') {
+      const templatesEl = document.getElementById('templates');
+      if (templatesEl) {
+        templatesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
     }
-    const demoEl = document.getElementById('live-demo');
-    if (demoEl) {
-      demoEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setGalleryCategory(category);
+    const galleryEl = document.getElementById('gallery');
+    if (galleryEl) {
+      galleryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#FDF8F0] text-[#2C1E1A] flex flex-col">
-      <Navbar onBookDate={() => openInquiry('Custom Wedding Invitation Website')} />
+    <div className="min-h-screen bg-[#FBF5E9] text-[#2A1612] flex flex-col">
+      <Navbar onBookDate={() => openInquiry('Wedding Invitation Website')} />
 
       <main className="flex-1">
-        <HeroSection onExploreDemo={handleExploreDemo} />
+        <HeroSection onExploreGallery={handleJumpToCreation} />
 
-        <ComparisonSection />
+        <OfferingsSection onSelectOffering={handleJumpToCreation} />
 
-        <LiveDemoSection
-          activeTab={demoTab}
-          onTabChange={setDemoTab}
-          onBookCustom={() => openInquiry('Custom Wedding Invitation Website')}
+        <ECardTemplatesSection />
+
+        <StudioShowcaseSection
+          activeCategory={galleryCategory}
+          onCategoryChange={setGalleryCategory}
+          onCustomizeRequest={(pkg, note) => openInquiry(pkg, note)}
         />
-
-        <FeaturesSection />
 
         <PricingSection />
 
-        <ProcessAndFaqSection onStartProject={() => openInquiry('Custom Wedding Invitation Website')} />
+        <ProcessAndFaqSection
+          onStartProject={() => openInquiry('Wedding Invitation Website')}
+        />
       </main>
 
-      <Footer onBookDate={() => openInquiry('Custom Wedding Invitation Website')} />
-
-      {/* Discreet Floating WhatsApp / Quote CTA */}
-      <button
-        type="button"
-        onClick={() => openInquiry('Custom Wedding Invitation Website')}
-        aria-label="Chat on WhatsApp or Get a Quote"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#24060B] hover:bg-[#3A0A12] text-[#F3E5AB] border border-[#D4AF37]/60 shadow-[0_12px_32px_rgba(36,6,11,0.34)] transition-all duration-150 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-      >
-        <MessageCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
-        <span className="text-xs font-semibold tracking-wide">Chat on WhatsApp</span>
-      </button>
+      <Footer onBookDate={() => openInquiry('Wedding Invitation Website')} />
 
       <InquiryModal
         isOpen={inquiryOpen}
         initialPackage={selectedPackage}
+        initialNote={prefilledNote}
         onClose={() => setInquiryOpen(false)}
       />
     </div>
